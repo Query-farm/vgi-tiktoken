@@ -182,7 +182,8 @@ impl ScalarFunction for TruncateToTokensModel {
                 2,
                 "varchar",
                 "An LLM model name (e.g. 'gpt-4o') or a tiktoken encoding name (e.g. 'o200k_base') \
-                 that selects which BPE encoding tokenizes the text before truncation. An unknown \
+                 that selects which BPE encoding tokenizes the text before truncation. \
+                 Browse tiktoken.main.encodings for encoding names and aliases. An unknown \
                  model yields NULL.",
             ),
         ]

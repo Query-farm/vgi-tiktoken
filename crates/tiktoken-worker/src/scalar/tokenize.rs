@@ -176,7 +176,7 @@ impl ScalarFunction for TokenizeModel {
                 1,
                 "varchar",
                 "An LLM model name (e.g. 'gpt-4o') or a tiktoken encoding name (e.g. 'o200k_base') \
-                 that selects which BPE encoding tokenizes the text. An unknown model yields NULL.",
+                 that selects which BPE encoding tokenizes the text. Browse tiktoken.main.encodings for encoding names and aliases. An unknown model yields NULL.",
             ),
         ]
     }

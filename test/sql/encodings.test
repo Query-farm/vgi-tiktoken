@@ -1,0 +1,40 @@
+# name: test/sql/encodings.test
+# description: Discover every bundled encoding and use its name and aliases in SQL
+# group: [tiktoken]
+require-env VGI_TIKTOKEN_WORKER
+
+set ignore_error_messages
+
+statement ok
+LOAD vgi;
+
+statement ok
+ATTACH 'tiktoken' (TYPE vgi, LOCATION '{VGI_TIKTOKEN_WORKER}');
+
+query TI
+SELECT encoding, is_default::INTEGER FROM tiktoken.main.encodings ORDER BY encoding;
+----
+cl100k_base	1
+o200k_base	0
+o200k_harmony	0
+p50k_base	0
+r50k_base	0
+
+query II
+SELECT count(*), min(tiktoken.main.count_tokens('hello world', encoding)) FROM tiktoken.main.encodings;
+----
+5	2
+
+query I
+SELECT bool_and(tiktoken.main.count_tokens('hello world', ' ' || upper(alias) || ' ') = 2)
+FROM (SELECT unnest(aliases) AS alias FROM tiktoken.main.encodings);
+----
+true
+
+query I
+SELECT tiktoken.main.count_tokens('hello', 'unknown') IS NULL;
+----
+true
+
+statement ok
+DETACH tiktoken;

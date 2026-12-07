@@ -86,3 +86,16 @@ make fmt        # rustfmt the workspace
 MIT, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
+
+### Discover encoding names
+
+```sql
+SELECT encoding, aliases, is_default FROM tiktoken.main.encodings ORDER BY encoding;
+SELECT e.encoding, tiktoken.main.count_tokens('hello world', e.encoding) AS tokens
+FROM tiktoken.main.encodings e ORDER BY e.encoding;
+```
+
+The lookup is generated from the worker's encoding registry and includes aliases
+such as `gpt2`. Encoding names ignore ASCII case and surrounding whitespace.
+The `model` argument also accepts model names; use `encoding_for_model` to resolve
+those. Unknown names continue to return NULL. The lookup needs no network.

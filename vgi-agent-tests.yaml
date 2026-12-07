@@ -26,3 +26,6 @@ tasks:
     reference_sql: "SELECT count(*)::BIGINT AS chunk_count, sum(tiktoken.main.count_tokens(c.chunk))::BIGINT AS total_tokens FROM unnest(tiktoken.main.chunk_by_tokens('The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.', 6, 2)) AS c(chunk)"
   - name: "cheapest_model"
     reference_sql: "SELECT m.model, tiktoken.main.count_tokens('Привет, мир! Как дела сегодня?', m.model) AS token_count FROM (VALUES ('gpt-4o'), ('gpt-4'), ('text-davinci-003')) AS m(model) ORDER BY token_count LIMIT 1"
+
+  - name: discover_encodings
+    reference_sql: SELECT encoding, aliases FROM tiktoken.main.encodings ORDER BY encoding

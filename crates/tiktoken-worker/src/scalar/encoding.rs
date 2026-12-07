@@ -77,7 +77,7 @@ impl ScalarFunction for EncodingForModel {
             0,
             "varchar",
             "An LLM model name (e.g. 'gpt-4o') to map to the tiktoken encoding it uses. An unknown \
-             model yields NULL.",
+             model yields NULL. Browse tiktoken.main.encodings to list bundled encoding names and aliases.",
         )]
     }
 

@@ -180,7 +180,7 @@ impl ScalarFunction for CountTokensModel {
                 1,
                 "varchar",
                 "An LLM model name (e.g. 'gpt-4o') or a tiktoken encoding name (e.g. 'o200k_base') \
-                 that selects which BPE encoding is used to count tokens. An unknown model yields \
+                 that selects which BPE encoding is used to count tokens. Browse tiktoken.main.encodings for encoding names and aliases. An unknown model yields \
                  NULL.",
             ),
         ]

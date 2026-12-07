@@ -46,6 +46,26 @@ pub enum Encoding {
 }
 
 impl Encoding {
+    /// Encodings bundled in this worker; also drives the SQL discovery view.
+    pub const ALL: [Encoding; 5] = [
+        Self::Cl100kBase,
+        Self::O200kBase,
+        Self::P50kBase,
+        Self::R50kBase,
+        Self::O200kHarmony,
+    ];
+
+    /// Accepted names, with the canonical name first. Matching ignores ASCII case and outer whitespace.
+    pub fn aliases(self) -> &'static [&'static str] {
+        match self {
+            Self::Cl100kBase => &["cl100k_base", "cl100k"],
+            Self::O200kBase => &["o200k_base", "o200k"],
+            Self::P50kBase => &["p50k_base", "p50k"],
+            Self::R50kBase => &["r50k_base", "r50k", "gpt2"],
+            Self::O200kHarmony => &["o200k_harmony"],
+        }
+    }
+
     /// The default encoding used when no model/encoding is supplied: the one
     /// named by [`DEFAULT_ENCODING`] (cl100k_base).
     pub fn default_encoding() -> Encoding {
@@ -67,14 +87,10 @@ impl Encoding {
     /// Resolve a canonical encoding name directly to an [`Encoding`]. Accepts the
     /// names this worker emits; matching is case-insensitive.
     pub fn from_encoding_name(name: &str) -> Option<Encoding> {
-        match name.trim().to_ascii_lowercase().as_str() {
-            "cl100k_base" | "cl100k" => Some(Encoding::Cl100kBase),
-            "o200k_base" | "o200k" => Some(Encoding::O200kBase),
-            "p50k_base" | "p50k" => Some(Encoding::P50kBase),
-            "r50k_base" | "r50k" | "gpt2" => Some(Encoding::R50kBase),
-            "o200k_harmony" => Some(Encoding::O200kHarmony),
-            _ => None,
-        }
+        let normalized = name.trim().to_ascii_lowercase();
+        Self::ALL
+            .into_iter()
+            .find(|encoding| encoding.aliases().contains(&normalized.as_str()))
     }
 
     fn tokenizer(self) -> Tokenizer {

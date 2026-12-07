@@ -15,6 +15,7 @@
 //! thin Arrow adapters over it.
 
 mod arrow_io;
+mod encodings;
 mod meta;
 mod scalar;
 pub mod tiktoken;
@@ -138,6 +139,7 @@ fn catalog_metadata(name: &str) -> CatalogModel {
             (
                 "vgi.agent_test_tasks".to_string(),
                 r#"[
+  {"name": "discover_encodings", "prompt": "List the bundled encodings and their aliases, ordered by encoding name."},
   {"name": "count_default_encoding", "prompt": "How many GPT-4 / GPT-3.5 (cl100k_base) tokens are in the text 'hello world'? Return the count in a column named token_count."},
   {"name": "count_for_model", "prompt": "Using the tokenizer for the model 'gpt-4o', how many tokens are in the text 'hello world'? Return the count in a column named token_count."},
   {"name": "encoding_for_model", "prompt": "Which tiktoken encoding does the model 'gpt-4o' use? Return the encoding name in a column named encoding."},
@@ -259,7 +261,7 @@ fn catalog_metadata(name: &str) -> CatalogModel {
                     ]),
                 ),
             ],
-            views: Vec::new(),
+            views: vec![encodings::view()],
             macros: Vec::new(),
             tables: Vec::new(),
         }],
